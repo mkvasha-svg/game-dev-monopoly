@@ -1,1 +1,3 @@
 # Monopoly
+
+# zakaz uzywania --force
