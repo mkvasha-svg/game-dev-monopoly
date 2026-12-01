@@ -1288,8 +1288,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalRotation: {x: 0.46410668, y: 0, z: 0, w: 0.8857793}
+  m_LocalPosition: {x: 0, y: 13, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4870,6 +4870,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1338179418}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1383441489
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1383441491}
+  - component: {fileID: 1383441490}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1383441490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383441489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afe1bf1aaa20b9e4b8a4a664914e4960, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  plansza: {fileID: 1653249743}
+  gracze:
+  - {fileID: 1453424487}
+  - {fileID: 1221606871}
+  - {fileID: 701351703}
+  - {fileID: 1111558906}
+  plikPol: {fileID: 4900000, guid: fe97a773354a3ba4da944fe1c93b2cb1, type: 3}
+--- !u!4 &1383441491
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383441489}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1453424486
 GameObject:
   m_ObjectHideFlags: 0
@@ -4882,6 +4933,7 @@ GameObject:
   - component: {fileID: 1453424490}
   - component: {fileID: 1453424489}
   - component: {fileID: 1453424488}
+  - component: {fileID: 1453424491}
   m_Layer: 0
   m_Name: Player 1
   m_TagString: Untagged
@@ -4982,6 +5034,21 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1453424486}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1453424491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453424486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0592c336a3b144aca102ef0e702ae758, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestRuch
+  gameManager: {fileID: 1383441490}
+  plansza: {fileID: 1653249743}
+  predkosc: 3
 --- !u!1 &1455657072
 GameObject:
   m_ObjectHideFlags: 0
@@ -6779,3 +6846,4 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 1653249743}
   - {fileID: 1154176143}
+  - {fileID: 1383441491}
