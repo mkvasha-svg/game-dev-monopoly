@@ -25,6 +25,8 @@ public class GameManager : MonoBehaviour
     ListaPol lista;
     int[] pozycje;
     int aktualnyGracz = 0;
+    int ostatniRzut = 0;
+    bool czyRzucono = false;
 
     void Awake()
     {
@@ -67,8 +69,13 @@ public class GameManager : MonoBehaviour
         lista = JsonUtility.FromJson<ListaPol>(plikPol.text);
         pozycje = new int[gracze.Length];
 
+        for (int i = 0; i < gracze.Length; i++)
+        {
+            UstawNaPolu(i);
+        }
+
         Debug.Log("Wszyscy gracze stoja na polu: " + lista.pola[0].name);
-        Debug.Log("Ruch ma " + gracze[aktualnyGracz].name + " (spacja = rzut kostkami)");
+        Debug.Log("Ruch ma " + gracze[aktualnyGracz].name + " (R = rzut kostkami, spacja = ruch pionka)");
     }
 
     void Update()
@@ -77,23 +84,29 @@ public class GameManager : MonoBehaviour
         {
             int oczka1 = dice1.LosujOczka();
             int oczka2 = dice2.LosujOczka();
-            Debug.Log("Wylosowano: " + oczka1 + " i " + oczka2 + " (suma " + (oczka1 + oczka2) + ")");
+            ostatniRzut = oczka1 + oczka2;
+            czyRzucono = true;
+
+            Debug.Log("Wylosowano: " + oczka1 + " i " + oczka2 + " (suma " + ostatniRzut + ")");
             dice1.Rzuc(oczka1);
             dice2.Rzuc(oczka2);
         }
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && !dice1.Leci() && !dice2.Leci())
         {
-            int kostka1 = Random.Range(1, 7);
-            int kostka2 = Random.Range(1, 7);
-            int rzut = kostka1 + kostka2;
+            if (!czyRzucono)
+            {
+                Debug.Log("Najpierw rzuc kostkami (klawisz R)!");
+                return;
+            }
 
-            pozycje[aktualnyGracz] = (pozycje[aktualnyGracz] + rzut) % lista.pola.Length;
+            pozycje[aktualnyGracz] = (pozycje[aktualnyGracz] + ostatniRzut) % lista.pola.Length;
             UstawNaPolu(aktualnyGracz);
 
             Pole pole = lista.pola[pozycje[aktualnyGracz]];
-            Debug.Log(gracze[aktualnyGracz].name + " wyrzucil " + kostka1 + " + " + kostka2 + " = " + rzut + " i wszedl na pole: " + pole.name);
+            Debug.Log(gracze[aktualnyGracz].name + " ruszyl sie o " + ostatniRzut + " i wszedl na pole: " + pole.name);
 
+            czyRzucono = false;
             aktualnyGracz = (aktualnyGracz + 1) % gracze.Length;
             Debug.Log("Ruch ma " + gracze[aktualnyGracz].name);
         }
