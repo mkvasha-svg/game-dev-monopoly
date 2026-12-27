@@ -2106,6 +2106,7 @@ GameObject:
   - component: {fileID: 229893454}
   - component: {fileID: 229893456}
   - component: {fileID: 229893455}
+  - component: {fileID: 229893457}
   m_Layer: 0
   m_Name: Srodek
   m_TagString: Untagged
@@ -2185,6 +2186,80 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 229893453}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &229893457
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229893453}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &240675316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 240675318}
+  - component: {fileID: 240675317}
+  m_Layer: 0
+  m_Name: Spawner Dice 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &240675317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 240675316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da67dd19fd4d421ca0b8cd84c6139f46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dice
+  kostkaPrefab: {fileID: 806480930867183033, guid: d3f58b95e28706a46ac156d659d98f81, type: 3}
+  plansza: {fileID: 1653249743}
+  czasLotu: 1.2
+  wysokoscLotu: 2.5
+  wysokoscOdbicia: 0.9
+  dystansOdbicia: 1
+  szansaRzadkiej: 0.01
+  nazwaKostki: Dice 1
+  przesuniecieRespu: {x: 0, y: 0, z: 0.5}
+--- !u!4 &240675318
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 240675316}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &293377499
 GameObject:
   m_ObjectHideFlags: 0
@@ -10732,6 +10807,8 @@ MonoBehaviour:
   - {fileID: 701351703}
   - {fileID: 1111558906}
   plikPol: {fileID: 4900000, guid: fe97a773354a3ba4da944fe1c93b2cb1, type: 3}
+  dice1: {fileID: 240675317}
+  dice2: {fileID: 1416876128}
 --- !u!4 &1383441491
 Transform:
   m_ObjectHideFlags: 0
@@ -11201,6 +11278,59 @@ RectTransform:
   m_AnchoredPosition: {x: 0.6382971, y: 0.57}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1416876127
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1416876129}
+  - component: {fileID: 1416876128}
+  m_Layer: 0
+  m_Name: Spawner Dice 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1416876128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1416876127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da67dd19fd4d421ca0b8cd84c6139f46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dice
+  kostkaPrefab: {fileID: 806480930867183033, guid: d3f58b95e28706a46ac156d659d98f81, type: 3}
+  plansza: {fileID: 1653249743}
+  czasLotu: 1.2
+  wysokoscLotu: 2.5
+  wysokoscOdbicia: 0.9
+  dystansOdbicia: 1
+  szansaRzadkiej: 0.01
+  nazwaKostki: Dice 2
+  przesuniecieRespu: {x: 0, y: 0, z: -0.5}
+--- !u!4 &1416876129
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1416876127}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1453424486
 GameObject:
   m_ObjectHideFlags: 0
@@ -16330,3 +16460,5 @@ SceneRoots:
   - {fileID: 1383441491}
   - {fileID: 902895293}
   - {fileID: 688467275}
+  - {fileID: 240675318}
+  - {fileID: 1416876129}
